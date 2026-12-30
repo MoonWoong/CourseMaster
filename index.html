@@ -664,7 +664,7 @@
   <div class="desk-bg" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="top-bar" aria-label="상단 메뉴">
-      <a class="back-link" href="index.html">← M’s Room으로</a>
+      <a class="back-link" href="https://msrecord.netlify.app/">← M’s Room으로</a>
       <button id="themeToggle" class="pill-btn" type="button" title="Paper / Night 전환">
         <span class="pill-dot" aria-hidden="true"></span>
         <span id="themeLabel">Paper</span>
@@ -719,7 +719,11 @@
           <option value="잠실">잠실·석촌·방이</option>
           <option value="성수">성수·서울숲</option>
           <option value="신사">신사·압구정</option>
-          <option value="정자">분당 정자</option>
+<option value="정자">분당 정자</option>
+<option value="연남">연남·망원</option>
+<option value="용산">용산·이촌</option>
+<option value="종로">종로·광화문</option>
+<option value="북촌">북촌·삼청·서촌</option>
         </select>
         <select id="sortSelect" class="select-pill" aria-label="정렬">
           <option value="default">기본순</option>
@@ -856,6 +860,10 @@
         if (areaKey === "수서") return /수서|대치|학여울/.test(text);
         if (areaKey === "잠실") return /잠실|석촌|방이|송파/.test(text);
         if (areaKey === "신사") return /신사|압구정|도산/.test(text);
+        if (areaKey === "연남") return /연남|연트럴|망원|마포/.test(text);
+        if (areaKey === "용산") return /용산|이촌|서빙고|노들섬/.test(text);
+        if (areaKey === "종로") return /종로|익선|광화문|청계천|광장시장|을지로|시청|세종로|견지|청진/.test(text);
+        if (areaKey === "북촌") return /북촌|삼청|서촌|경복궁|소격|가회|계동|통인|체부|원서/.test(text);
         return text.includes(areaKey);
       }
 

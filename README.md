@@ -4,12 +4,12 @@
 
 ## 구성 파일
 
-- `index.html` — 동네코스 페이지 (원본 `MsRecord/courses.html`과 동일 내용)
+- `index.html` — 동네코스 페이지 (상단 `← M’s Room으로` → `https://msrecord.netlify.app/`, 코스 11~14 지역 필터 추가)
 - `data/local-data.js` — 장소·코스·러닝코스·스케치런 데이터 (`window.LOCAL_DATA`)
 - `assets/favicon.svg` — 파비콘
 
-## 출처
+## 배포 / 출처
 
-- 원본 저장소: https://github.com/MoonWoong/MsRecord (`main` @ `5b524e4`) — `courses.html`, `data/local-data.js`
+- 배포 주소: https://coursemaster-ms.netlify.app/
+- 원본 허브: https://msrecord.netlify.app/ ([MoonWoong/MsRecord](https://github.com/MoonWoong/MsRecord))
 - 분리일: 2026-12-30
-- 상단의 `← M’s Room으로` 링크는 원본의 `index.html`을 가리키며, 이 저장소에서는 같은 페이지를 다시 엽니다. 원본 허브는 https://msrecord.netlify.app/ 입니다.
