@@ -1,27 +1,206 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: elated-pattern-rmn89 / ai-studio-801d22e5-25ae-4fc3-aa74-103eade4629f
+// App: CourseMaster
+//
+// WARNING — UNAUTHENTICATED ACCESS (INTENTIONAL):
+// The owner explicitly requested passwordless / no-login usage for this
+// personal single-user app. Because `request.auth` is NOT enforced on
+// the collections below, ANYONE who obtains the Firebase project config
+// or site URL can read, create, or overwrite documents in `catalog` and
+// `userState` (within the schema limits below) until Firebase Auth
+// (and/or App Check) is enabled. Do NOT store secrets, API keys,
+// credentials, or PII in this database.
+// Ready-to-use auth helper stubs (`isAuthenticated`, `isOwner`,
+// `isDocOwner`, `uidUnchanged`, `uidNotModified`) are included below
+// for future lockdown.
+//
+// Note on `list` rules for fixed-ID collections:
+// `allow list: if true;` allows collection-level queries without
+// requiring a `where(documentId(), ...)` filter, while `create`/`update`
+// strictly lock writes to the allowed document IDs. Do NOT store
+// private admin documents in these collections.
+//
+// Note on `catalog` validation trade-off:
+// Because the 5 catalog sections have heterogeneous shapes, these rules
+// enforce a top-level key count limit (`<= 20`) and `updatedAt == request.time`.
+// Firestore's 1 MiB document limit bounds total size. For tighter
+// hardening, split into per-section validators.
+//
+// ---------------------------------------------------------------
+// Collection: catalog
+// Document ID: `sectionId` in ['meta', 'courses', 'places', 'running', 'sketch']
+// Access: Public get(valid sectionId)/list/create/update; delete denied
+// Fields:
+//   - total top-level keys: <= 20
+//   - updatedAt: timestamp (required, == request.time on create and update)
+//   - (other section-specific fields bounded by the 20-key cap)
+//
+// Collection: userState
+// Document ID: `docId` in ['marks', 'prefs']
+// Access: Public get(valid docId)/list/create/update; delete denied
+// Document 'marks' fields:
+//   - marks: map (required, size <= 2000)
+//   - migratedLegacy: bool (optional)
+//   - updatedAt: timestamp (required, == request.time on create and update)
+//   (no other keys allowed)
+// Document 'prefs' fields:
+//   - theme: string (required, enum: ['paper', 'night'])
+//   - migratedLegacy: bool (optional)
+//   - updatedAt: timestamp (required, == request.time on create and update)
+//   (no other keys allowed)
+//
+// Collection: test
+// Document ID: any `docId`
+// Access: Public get only (startup connectivity check); list/write/delete denied
+//
+// All other collections and subcollections are denied by default.
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Default deny for everything outside this app's collections
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // --- Auth helper stubs (reserved for future Firebase Auth hardening) ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // --- Generic schema & type helpers ---
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidMapSize(val, maxSize) {
+      return val is map &&
+        val.size() <= maxSize;
+    }
+
+    function isServerTimestamp(val) {
+      return val is timestamp &&
+        val == request.time;
+    }
+
+    function isValidCatalogSection(sectionId) {
+      return sectionId in ['meta', 'courses', 'places', 'running', 'sketch'];
+    }
+
+    function isValidUserStateDocId(docId) {
+      return docId in ['marks', 'prefs'];
+    }
+
+    // ===============================================================
+    // Domain Validators (called in BOTH create and update)
+    // ===============================================================
+
+    function isValidCatalogSectionData(data) {
+      return data.keys().size() <= 20 &&
+        hasRequiredFields(data, ['updatedAt']) &&
+        isServerTimestamp(data.updatedAt);
+    }
+
+    function isValidMarksDoc(data) {
+      let allowedFields = ['marks', 'migratedLegacy', 'updatedAt'];
+      let requiredFields = ['marks', 'updatedAt'];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, requiredFields) &&
+        isValidMapSize(data.marks, 2000) &&
+        (!('migratedLegacy' in data) || data.migratedLegacy is bool) &&
+        isServerTimestamp(data.updatedAt);
+    }
+
+    function isValidPrefsDoc(data) {
+      let allowedFields = ['theme', 'migratedLegacy', 'updatedAt'];
+      let requiredFields = ['theme', 'updatedAt'];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, requiredFields) &&
+        data.theme is string && data.theme in ['paper', 'night'] &&
+        (!('migratedLegacy' in data) || data.migratedLegacy is bool) &&
+        isServerTimestamp(data.updatedAt);
+    }
+
+    function isValidUserState(docId, data) {
+      return (docId == 'marks' && isValidMarksDoc(data)) ||
+        (docId == 'prefs' && isValidPrefsDoc(data));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. CourseMaster — Catalog sections
+    // WARNING: Unauthenticated access; delete disabled to protect catalog data.
+    match /catalog/{sectionId} {
+      allow get: if isValidCatalogSection(sectionId);
+      allow list: if true;
+
+      allow create: if isValidCatalogSection(sectionId) &&
+        isValidCatalogSectionData(request.resource.data);
+
+      allow update: if isValidCatalogSection(sectionId) &&
+        isValidCatalogSectionData(request.resource.data);
+
+      allow delete: if false;
+    }
+
+    // 2. CourseMaster — User state (`marks`, `prefs`)
+    // WARNING: Unauthenticated access; delete disabled to protect saved state.
+    match /userState/{docId} {
+      allow get: if isValidUserStateDocId(docId);
+      allow list: if true;
+
+      allow create: if isValidUserStateDocId(docId) &&
+        isValidUserState(docId, request.resource.data);
+
+      allow update: if isValidUserStateDocId(docId) &&
+        isValidUserState(docId, request.resource.data);
+
+      allow delete: if false;
+    }
+
+    // 3. Startup connectivity check (read-only single doc get)
+    match /test/{docId} {
+      allow get: if true;
+    }
+
+    // Default deny all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;
-    }
-
-    // CourseMaster catalog sections (meta, courses, places, running, sketch)
-    // Personal single-user app without authentication (as explicitly requested)
-    match /catalog/{sectionId} {
-      allow read, write: if true;
-    }
-
-    // CourseMaster personal user state (marks, prefs)
-    // Personal single-user app without authentication (as explicitly requested)
-    match /userState/{docId} {
-      allow read, write: if true;
-    }
-
-    // Startup connectivity check document
-    match /test/{docId} {
-      allow read: if true;
     }
   }
 }

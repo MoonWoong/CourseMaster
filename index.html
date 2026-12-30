@@ -1078,10 +1078,13 @@
         return "";
       }
 
+      let weatherMode = null;
+
       function renderTodayRecs() {
         const el = document.getElementById("todayRecStrip");
         if (!el) return;
         const wd = todayWeekday;
+        const preferIndoor = weatherMode && (weatherMode.kind === "indoor" || weatherMode.kind === "hot");
         const scored = COURSES.map((c) => {
           const fcPlaces = (c.places || [])
             .map((id) => BY_ID[id])
@@ -1089,33 +1092,42 @@
           let open = 0;
           let closed = 0;
           let unknown = 0;
+          let indoorCount = 0;
           fcPlaces.forEach((p) => {
             const st = getPlaceOpenStatus(p, wd);
             if (st === "open") open += 1;
             else if (st === "closed") closed += 1;
             else unknown += 1;
+            if ((p.tags || []).includes("indoor")) indoorCount += 1;
           });
           const total = fcPlaces.length;
           const ratio = total ? open / total : 0;
-          return { n: c.n, title: c.title, open, closed, unknown, total, ratio };
+          const isIndoorCourse = c.n === 3 || c.n === 6 || (total > 0 && indoorCount / total >= 0.65);
+          return { n: c.n, title: c.title, open, closed, unknown, total, ratio, isIndoorCourse };
         }).filter((s) => s.total > 0);
 
-        scored.sort((a, b) => (b.ratio - a.ratio) || (a.closed - b.closed) || (b.open - a.open) || (a.n - b.n));
+        scored.sort((a, b) => {
+          if (preferIndoor && a.isIndoorCourse !== b.isIndoorCourse) {
+            return Number(b.isIndoorCourse) - Number(a.isIndoorCourse);
+          }
+          return (b.ratio - a.ratio) || (a.closed - b.closed) || (b.open - a.open) || (a.n - b.n);
+        });
         const top = scored.slice(0, 3);
         if (!top.length) {
           el.hidden = true;
           return;
         }
+        const subText = weatherMode ? `오늘(${esc(wd)}) 영업 · ${esc(weatherMode.reason)}` : `오늘(${esc(wd)}) 영업 기준 추천 코스`;
         el.hidden = false;
         el.innerHTML = `
           <div class="today-rec-head">
             <span class="today-rec-title">오늘(${esc(wd)}) 바로 가기 좋은 추천</span>
-            <span class="today-rec-sub">오늘(${esc(wd)}) 영업 기준 추천 코스</span>
+            <span class="today-rec-sub">${subText}</span>
           </div>
           <div class="today-rec-grid">
             ${top.map((s) => `
               <button type="button" class="today-rec-btn" data-scroll="course-${s.n}">
-                <b>${s.n}. ${esc(s.title)}</b>
+                <b>${preferIndoor && s.isIndoorCourse ? `${esc(weatherMode.badge)} ` : ""}${s.n}. ${esc(s.title)}</b>
                 <span>오늘 영업 식당·카페 ${s.open}/${s.total}곳${s.closed ? ` · 휴무 ${s.closed}곳` : ""}</span>
               </button>
             `).join("")}
@@ -1572,14 +1584,19 @@
           document.getElementById("weatherTemp").textContent = `일원1동 ${temp}°C · ${desc}`;
 
           let rec = "야외 산책·러닝하기 무난해요 → <b>코스 1·2(마루공원·양재천) / 달터숲길</b>";
+          weatherMode = { kind: "good", reason: "야외 활동 무난", badge: "" };
           if (cur.precipitation > 0 || cur.weather_code >= 51) {
             rec = "비·눈 예보 → 실내 <b>코스 3(롯데월드몰) · 코스 6(코엑스몰)</b> 추천";
+            weatherMode = { kind: "indoor", reason: "비·눈 예보 · 실내 우선", badge: "☔" };
           } else if (temp <= -5) {
             rec = "영하 강추위 → 실내 <b>코스 6(코엑스)</b> 또는 햇살 시간 짧게 산책";
+            weatherMode = { kind: "indoor", reason: "강추위 · 실내 우선", badge: "🥶" };
           } else if (temp >= 28) {
             rec = "더운 날씨 → 그늘 좋은 <b>대모산 자락길</b> 또는 실내 카페 위주";
+            weatherMode = { kind: "hot", reason: "더위 · 그늘·실내 우선", badge: "🌤" };
           }
           document.getElementById("weatherRec").innerHTML = `${rec} (바람 ${Math.round(cur.wind_speed_10m)}km/h · 실시간)`;
+          renderTodayRecs();
 
           const days = data.daily;
           const labels = ["오늘", "내일", "모레", "글피"];
