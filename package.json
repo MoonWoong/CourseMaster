@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js && node --check data/local-data.js",
+    "build": "node --check server.js && node --check data/local-data.js && node --check js/firebase-sync.js",
     "start": "node server.js",
-    "lint": "node --check server.js && node --check data/local-data.js"
+    "lint": "node --check server.js && node --check data/local-data.js && node --check js/firebase-sync.js"
   },
   "dependencies": {
     "express": "^5.1.0"

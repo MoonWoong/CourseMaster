@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "CatalogMeta": {
+      "title": "Catalog Meta",
+      "description": "Categories, filter chips, region definitions, winter notes, source references, and removed place count.",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["meta"], "maxLength": 32 },
+        "version": { "type": "number" },
+        "CATS": { "type": "object" },
+        "CHIPS": { "type": "object" },
+        "REGIONS": { "type": "object" },
+        "SREGIONS": { "type": "object" },
+        "WINTER": { "type": "array" },
+        "SOURCES": { "type": "object" },
+        "REMOVED_COUNT": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "version"]
+    },
+    "CatalogCourses": {
+      "title": "Catalog Courses",
+      "description": "Recommended neighborhood courses (14) and Leaflet route paths.",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["courses"], "maxLength": 32 },
+        "version": { "type": "number" },
+        "COURSES": { "type": "array" },
+        "COURSE_PATHS": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "version", "COURSES", "COURSE_PATHS"]
+    },
+    "CatalogPlaces": {
+      "title": "Catalog Places",
+      "description": "Neighborhood restaurants (55), cafes (55), and walking spots (37).",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["places"], "maxLength": 32 },
+        "version": { "type": "number" },
+        "PLACES": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "version", "PLACES"]
+    },
+    "CatalogRunning": {
+      "title": "Catalog Running",
+      "description": "Running+cafe routes (8) and famous running spots (20).",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["running"], "maxLength": 32 },
+        "version": { "type": "number" },
+        "RUN_ROUTES": { "type": "array" },
+        "RUN_SPOTS": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "version", "RUN_ROUTES", "RUN_SPOTS"]
+    },
+    "CatalogSketch": {
+      "title": "Catalog Sketch Runs",
+      "description": "GPS art / sketch run courses (19).",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["sketch"], "maxLength": 32 },
+        "version": { "type": "number" },
+        "SKETCH_RUNS": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "version", "SKETCH_RUNS"]
+    },
+    "UserMarks": {
+      "title": "User Marks",
+      "description": "Personal wish/done marks per place, running route, spot, or sketch run.",
+      "type": "object",
+      "properties": {
+        "marks": { "type": "object" },
+        "migratedLegacy": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["marks"]
+    },
+    "UserPrefs": {
+      "title": "User Preferences",
+      "description": "Personal UI preferences including paper/night theme.",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string", "enum": ["paper", "night"], "maxLength": 16 },
+        "migratedLegacy": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["theme"]
+    }
+  },
+  "firestore": {
+    "/catalog/{sectionId}": {
+      "schema": { "$ref": "#/entities/CatalogMeta" },
+      "description": "Sectioned CourseMaster catalog documents (meta, courses, places, running, sketch)."
+    },
+    "/userState/marks": {
+      "schema": { "$ref": "#/entities/UserMarks" },
+      "description": "Personal wish/done marks synchronized in real time via onSnapshot."
+    },
+    "/userState/prefs": {
+      "schema": { "$ref": "#/entities/UserPrefs" },
+      "description": "Personal theme preference (paper/night) synchronized in real time via onSnapshot."
+    }
+  }
+}

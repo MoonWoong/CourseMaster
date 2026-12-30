@@ -11,9 +11,18 @@ const HOST = '0.0.0.0';
 
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.use('/data', express.static(path.join(__dirname, 'data')));
+app.use('/js', express.static(path.join(__dirname, 'js')));
+
+app.get('/firebase-applet-config.json', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+});
 
 app.use((req, res, next) => {
-  if (req.path.startsWith('/assets/') || req.path.startsWith('/data/')) {
+  if (
+    req.path.startsWith('/assets/') ||
+    req.path.startsWith('/data/') ||
+    req.path.startsWith('/js/')
+  ) {
     return res.status(404).end();
   }
   if (req.method === 'GET' || req.method === 'HEAD') {

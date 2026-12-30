@@ -739,20 +739,39 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data/local-data.js"></script>
+  <script type="module" src="js/firebase-sync.js"></script>
   <script>
     (() => {
-      const D = window.LOCAL_DATA || {};
-      const PLACES = (D.PLACES || []).map((p) => ({ ...p, kind: "place" }));
-      const COURSES = D.COURSES || [];
-      const RUN_ROUTES = (D.RUN_ROUTES || []).map((r) => ({ ...r, kind: "run" }));
-      const RUN_SPOTS = (D.RUN_SPOTS || []).map((s) => ({ ...s, kind: "spot" }));
-      const SKETCH_RUNS = (D.SKETCH_RUNS || []).map((s) => ({ ...s, kind: "sketch", tags: [] }));
-      const ALL_ITEMS = [...PLACES, ...RUN_ROUTES, ...RUN_SPOTS, ...SKETCH_RUNS];
-      const BY_ID = Object.fromEntries(ALL_ITEMS.map((x) => [x.id, x]));
-      const COURSE_PATHS = D.COURSE_PATHS || {};
+      const FALLBACK_DATA = window.LOCAL_DATA || {};
+      let D = {};
+      let PLACES = [];
+      let COURSES = [];
+      let RUN_ROUTES = [];
+      let RUN_SPOTS = [];
+      let SKETCH_RUNS = [];
+      let ALL_ITEMS = [];
+      let BY_ID = {};
+      let COURSE_PATHS = {};
+
+      function applyCatalog(sourceData) {
+        D = sourceData || {};
+        PLACES = (D.PLACES || []).map((p) => ({ ...p, kind: "place" }));
+        COURSES = D.COURSES || [];
+        RUN_ROUTES = (D.RUN_ROUTES || []).map((r) => ({ ...r, kind: "run" }));
+        RUN_SPOTS = (D.RUN_SPOTS || []).map((s) => ({ ...s, kind: "spot" }));
+        SKETCH_RUNS = (D.SKETCH_RUNS || []).map((s) => ({ ...s, kind: "sketch", tags: [] }));
+        ALL_ITEMS = [...PLACES, ...RUN_ROUTES, ...RUN_SPOTS, ...SKETCH_RUNS];
+        BY_ID = Object.fromEntries(ALL_ITEMS.map((x) => [x.id, x]));
+        COURSE_PATHS = D.COURSE_PATHS || {};
+      }
+      applyCatalog(FALLBACK_DATA);
 
       const THEME_KEY = "msrecord:theme";
       const MARK_KEY = "lc:marks:v2";
+      let dbApi = null;
+      let dbConnected = false;
+      let marksMigrationSent = false;
+      let prefsMigrationSent = false;
 
       function esc(s) {
         return String(s ?? "")
@@ -774,7 +793,12 @@
       function loadMarks() {
         try {
           const raw = localStorage.getItem(MARK_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              return { marks: parsed, hasLocal: Object.keys(parsed).length > 0 };
+            }
+          }
         } catch {}
         const m = {};
         try {
@@ -790,11 +814,17 @@
             }
           }
         } catch {}
-        return m;
+        return { marks: m, hasLocal: Object.keys(m).length > 0 };
       }
-      let marks = loadMarks();
+      const initialMarksState = loadMarks();
+      let marks = initialMarksState.marks;
+      const localMarksHadValue = initialMarksState.hasLocal;
       function saveMarks() {
         try { localStorage.setItem(MARK_KEY, JSON.stringify(marks)); } catch {}
+      }
+      function canonicalMarksJson(obj) {
+        const keys = Object.keys(obj || {}).sort();
+        return JSON.stringify(keys.map((k) => [k, Boolean(obj[k]?.wish), Boolean(obj[k]?.done)]));
       }
       function getMark(id) { return marks[id] || { wish: false, done: false }; }
       function toggleMark(type, id) {
@@ -804,6 +834,9 @@
         if (!next.wish && !next.done) delete marks[id];
         else marks[id] = next;
         saveMarks();
+        if (dbApi && typeof dbApi.saveMarks === "function") {
+          dbApi.saveMarks(marks);
+        }
         updateStats();
         render();
       }
@@ -1272,16 +1305,27 @@
         }
       }
 
+      let localThemeSaved = null;
+      try { localThemeSaved = localStorage.getItem(THEME_KEY); } catch {}
+      function applyTheme(theme, persistLocal) {
+        const normalized = theme === "night" ? "night" : "paper";
+        document.documentElement.setAttribute("data-theme", normalized);
+        document.getElementById("themeLabel").textContent = normalized === "night" ? "Night" : "Paper";
+        if (persistLocal) {
+          try { localStorage.setItem(THEME_KEY, normalized); } catch {}
+        }
+      }
+      function currentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "night" ? "night" : "paper";
+      }
       function initTheme() {
-        const saved = localStorage.getItem(THEME_KEY) || "paper";
-        document.documentElement.setAttribute("data-theme", saved);
-        document.getElementById("themeLabel").textContent = saved === "night" ? "Night" : "Paper";
+        applyTheme(localThemeSaved || "paper", false);
         document.getElementById("themeToggle").addEventListener("click", () => {
-          const cur = document.documentElement.getAttribute("data-theme") === "night" ? "night" : "paper";
-          const next = cur === "night" ? "paper" : "night";
-          document.documentElement.setAttribute("data-theme", next);
-          localStorage.setItem(THEME_KEY, next);
-          document.getElementById("themeLabel").textContent = next === "night" ? "Night" : "Paper";
+          const next = currentTheme() === "night" ? "paper" : "night";
+          applyTheme(next, true);
+          if (dbApi && typeof dbApi.savePrefs === "function") {
+            dbApi.savePrefs(next);
+          }
         });
       }
 
@@ -1361,11 +1405,66 @@
         render();
       });
 
+      function connectFirestore(api) {
+        if (!api || dbConnected) return;
+        dbConnected = true;
+        dbApi = api;
+
+        // Real-time sync for wish/done marks
+        api.subscribeMarks({
+          onRemote(remoteMarks) {
+            const nextMarks = remoteMarks && typeof remoteMarks === "object" ? remoteMarks : {};
+            if (canonicalMarksJson(nextMarks) !== canonicalMarksJson(marks)) {
+              marks = nextMarks;
+              saveMarks();
+              updateStats();
+              render();
+            }
+          },
+          onMissing() {
+            if (marksMigrationSent) return;
+            marksMigrationSent = true;
+            const initialPayload = localMarksHadValue ? { ...marks } : {};
+            queueMicrotask(() => api.saveMarks(initialPayload));
+          }
+        });
+
+        // Real-time sync for theme preference
+        api.subscribePrefs({
+          onRemote(remoteTheme) {
+            if (remoteTheme && remoteTheme !== currentTheme()) {
+              applyTheme(remoteTheme, true);
+            }
+          },
+          onMissing() {
+            if (prefsMigrationSent) return;
+            prefsMigrationSent = true;
+            const themeToSeed = localThemeSaved === "night" || localThemeSaved === "paper" ? localThemeSaved : currentTheme();
+            queueMicrotask(() => api.savePrefs(themeToSeed));
+          }
+        });
+
+        // Load catalog from Firestore (auto-seeds from local-data.js if empty, falls back on error)
+        api.loadOrSeedCatalog(FALLBACK_DATA).then((result) => {
+          if (result && result.data) {
+            applyCatalog(result.data);
+            updateStats();
+            render();
+          }
+        });
+      }
+
       initTheme();
       updateStats();
       renderChips();
       render();
       loadLiveWeather();
+
+      if (window.CourseMasterDB) {
+        connectFirestore(window.CourseMasterDB);
+      } else {
+        window.addEventListener("coursemaster:db-ready", (e) => connectFirestore(e.detail), { once: true });
+      }
     })();
   </script>
 </body>

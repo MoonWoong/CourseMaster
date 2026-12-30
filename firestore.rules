@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny for everything outside this app's collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // CourseMaster catalog sections (meta, courses, places, running, sketch)
+    // Personal single-user app without authentication (as explicitly requested)
+    match /catalog/{sectionId} {
+      allow read, write: if true;
+    }
+
+    // CourseMaster personal user state (marks, prefs)
+    // Personal single-user app without authentication (as explicitly requested)
+    match /userState/{docId} {
+      allow read, write: if true;
+    }
+
+    // Startup connectivity check document
+    match /test/{docId} {
+      allow read: if true;
+    }
+  }
+}
