@@ -1288,12 +1288,19 @@
       }
 
       function mapBtnsHtml(item, kakaoFallback) {
-        const naver = naverSearchUrl(item.name, item.area);
+        let naver = "";
         let kakao = safeUrl(kakaoFallback);
-        if (!kakao && Array.isArray(item.maps)) {
-          const found = item.maps.find((m) => /kakao\.com/.test(m.url));
-          if (found) kakao = safeUrl(found.url);
+        if (Array.isArray(item.maps)) {
+          const naverDirect = item.maps.find((m) => m && /map\.naver\.com\/p\/entry\//.test(m.url));
+          const naverAny = item.maps.find((m) => m && /naver\.com/.test(m.url));
+          if (naverDirect) naver = safeUrl(naverDirect.url);
+          else if (naverAny) naver = safeUrl(naverAny.url);
+          if (!kakao) {
+            const found = item.maps.find((m) => m && /kakao\.com/.test(m.url));
+            if (found) kakao = safeUrl(found.url);
+          }
         }
+        if (!naver) naver = naverSearchUrl(item.name, item.area);
         const m = getMark(item.id);
         return `
           <div class="card-actions">

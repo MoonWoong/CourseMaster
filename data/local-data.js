@@ -23,7 +23,7 @@ window.LOCAL_DATA = (() => {
       hours: '24시간', closed: '',
       addr: '서울 강남구 일원동 (37.4969, 127.0805)',
       reach: '집에서 도보 15분 / 1.0km (Kakao 도보 경로)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=16719625450547925297' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%9B%90%EB%8F%99%20%EB%A7%88%EB%A3%A8%EA%B3%B5%EC%9B%90' }],
       phone: '02-445-9705', phoneNote: '주차장',
       tags: ['sunday', 'kids'],
       tips: [
@@ -42,7 +42,7 @@ window.LOCAL_DATA = (() => {
       reach: '집에서 도보 28분 / 1.6km (Kakao; 일원장미공원·대모산 도시자연공원 등산로 입구 둘 다 같은 곳, 37.4806, 127.0810)',
       maps: [
         { label: '지도 열기 ↗', url: 'https://place.map.kakao.com/8060885' },
-        { label: 'Google 지도 ↗', url: 'https://maps.google.com/?cid=12027931106210974304' }
+        { label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%8C%80%EB%AA%A8%EC%82%B0%20%EC%9E%90%EB%9D%BD%EA%B8%B8%20%EB%AC%B4%EC%9E%A5%EC%95%A0%EB%82%98%EB%88%94%EA%B8%B8' }
       ],
       tags: ['stroller', 'kids'],
       tips: [
@@ -60,7 +60,7 @@ window.LOCAL_DATA = (() => {
       hours: '미확인', closed: '',
       addr: '대모산 도시자연공원 등산로 입구(일원동 739-2)',
       reach: '집 → 대모산 등산로 입구(일원장미공원) 도보 28분 / 1.6km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=12027931106210974304' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%8C%80%EB%AA%A8%EC%82%B0%20%EC%A0%95%EC%83%81' }],
       tags: [],
       tips: [
         '대모산 도시자연공원 등산로 입구(일원동 739-2)에서 정상까지 성인 왕복 약 1시간(오르막 30분, 블로그)',
@@ -75,7 +75,7 @@ window.LOCAL_DATA = (() => {
       hours: '이용시간 제한 없음 (서울시 안내)', closed: '',
       addr: '서울 강남구 개포동 648 (영동6교 옆 · 37.4917, 127.0701)',
       reach: '집에서 도보 31분 / 1.9km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10179071964827552938' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%96%91%EC%9E%AC%EC%B2%9C%20%EC%98%81%EB%8F%996%EA%B5%90' }],
       tags: ['stroller', 'kids', 'sunday'],
       bridges: [
         { name: '영동6교', addr: '개포동 648', url: 'https://place.map.kakao.com/8001843' },
@@ -99,7 +99,7 @@ window.LOCAL_DATA = (() => {
       hours: '24시간', closed: '',
       addr: '송파구 송파나루길 206',
       reach: '잠실역 2·3번 출구에서 도보 약 5분',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=13750433432067094988' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90' }],
       tags: ['sunday'],
       tips: [
         '둘레 약 2.5km(서호 약 1.2km·동호 약 1.3km, 블로그 수치), 한 바퀴 40~60분',
@@ -149,7 +149,7 @@ window.LOCAL_DATA = (() => {
       price: '등심카츠정식 12,900원 · 안심·특등심 14,900원 · 모듬 15,900원 · 가츠동 11,900원 · 카레우동 9,000원 · 냉모밀 8,000원 (2026-05~10 리뷰 기준, 키오스크 주문)',
       addr: '일원로9길 12 1층(일원동 687-5)',
       reach: '대모산 자락길(일원장미공원)에서 도보 20분 / 1.4km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=1103703690244945090' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8B%9C%EC%98%AC%EB%8F%88%20%EC%9D%BC%EC%9B%90%EC%A0%90' }],
       phone: '02-3411-1993',
       tags: ['indoor', 'kids'],
       tips: [
@@ -165,7 +165,7 @@ window.LOCAL_DATA = (() => {
       hours: '05:30~21:00', closed: '일요일 휴무', sundayClosed: true,
       price: '저렴(Google) · 이른 아침 OK',
       addr: '일원동 624-4',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=790347671671508915' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%9B%90%EB%8F%99%20%EC%84%9C%ED%8F%89%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9' }],
       tags: ['indoor', 'kids']
     },
     {
@@ -185,7 +185,7 @@ window.LOCAL_DATA = (() => {
       hours: '11:00~22:00 매일', closed: '',
       price: '중간대(Google) · 코스 4 저녁(스시)',
       addr: '일원동 683',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=2045729322529110524' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EB%A5%98%20%EC%9D%BC%EC%9B%90%EB%B3%B8%EC%A0%90' }],
       tags: ['indoor', 'kids', 'sunday']
     },
     {
@@ -195,7 +195,7 @@ window.LOCAL_DATA = (() => {
       hours: '11:00~21:00 매일', closed: '',
       price: '비싼 편(Google) · 저녁 데이트용',
       addr: '일원동 666-9',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14164777388604406493' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B3%B5%EB%8C%80%EA%B0%90%20%EC%9D%BC%EC%9B%90%EB%8F%99' }],
       tags: ['indoor', 'kids', 'sunday']
     },
     {
@@ -205,7 +205,7 @@ window.LOCAL_DATA = (() => {
       hours: '미확인', closed: '',
       price: '비싼 편(Google)',
       addr: '일원로 24 1층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=7625249755563447546' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%96%B8%EC%A3%BC%EB%A8%B9%EA%B3%A0%EA%B8%B0%20%EC%9D%BC%EC%9B%90%EB%8F%99' }],
       tags: ['indoor', 'kids']
     },
     {
@@ -215,7 +215,7 @@ window.LOCAL_DATA = (() => {
       hours: '11:00~21:00', closed: '일요일 휴무', sundayClosed: true,
       price: '저렴',
       addr: '강남구 푸른아파트 상가 지하 1동',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9682800664625819515' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%9B%90%EB%8F%99%20%EB%8C%80%EB%AA%A8%EC%82%B0%20%EC%B9%BC%EA%B5%AD%EC%88%98' }],
       phone: '02-594-1800',
       tags: ['indoor', 'kids']
     },
@@ -286,7 +286,7 @@ window.LOCAL_DATA = (() => {
       hours: '화~일 10:00~21:30 (월 표기 확인 필요)', closed: '',
       price: '저렴',
       addr: '개포로22길 16',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9044926885752062061' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%98%81%EB%8F%99%EC%98%AC%EB%B1%85%EC%9D%B4%EC%A7%91%20%EA%B0%9C%ED%8F%AC%EB%8F%99' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -296,7 +296,7 @@ window.LOCAL_DATA = (() => {
       hours: '화~일 11:00~15:00 · 17:00~20:30', closed: '월요일 휴무',
       price: '저렴',
       addr: '개포동 171',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=7114759781279346470' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%A6%AC%EC%95%A0%20%EB%8F%88%EC%B9%B4%EC%B8%A0%20%EA%B0%9C%ED%8F%AC%EC%A0%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -306,7 +306,7 @@ window.LOCAL_DATA = (() => {
       hours: '11:00~15:00 · 17:00~22:00', closed: '일요일 휴무', sundayClosed: true,
       price: '중간대',
       addr: '개포동 1205-5 1층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=804678267588371236' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EA%B0%9C%ED%8F%AC%EB%8F%99%20%EB%9D%BC%ED%94%BC%EB%85%B8' }],
       tags: ['indoor']
     },
     {
@@ -316,7 +316,7 @@ window.LOCAL_DATA = (() => {
       hours: '토·일 10:30~22:00 (라스트오더 21:00) · 평일은 Google 기준 10:30~15:00·17:00~22:00 브레이크 — 매장 확인 필요', closed: '',
       price: '스레파 스테이크 46,000 · 단호박 뇨끼 23,000 · 잠봉뵈르 파스타 26,000 · 미서부 클래식 라자냐 26,000 · 콘치즈볼 11,000 (2026-08 정리)',
       addr: '올림픽로 300 롯데월드몰 5층(롯데시네마 옆)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=8307407144381359320' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8C%A4%EC%8C%A4%EC%8C%A4%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0' }],
       phone: '0507-1433-4540',
       tags: ['indoor', 'kids', 'sunday'],
       tips: [
@@ -331,7 +331,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 10:30~22:00', closed: '',
       price: '비싼 편(Google) · 아이와 먹기 무난한 딤섬',
       addr: '롯데월드몰 6층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=7944758470067200451' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%94%98%ED%83%80%EC%9D%B4%ED%8E%91%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0' }],
       tags: ['indoor', 'kids', 'sunday']
     },
     {
@@ -341,7 +341,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 10:30~22:00', closed: '',
       price: '비싼 편',
       addr: '롯데월드몰 5층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=6788005596751852629' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%94%94%EB%9D%BC%EC%9D%B4%ED%94%84%EC%8A%A4%ED%83%80%EC%9D%BC%ED%82%A4%EC%B9%9C%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -351,7 +351,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 10:30~22:00', closed: '',
       price: '비싼 편',
       addr: '롯데월드몰 6층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=11192283858905133704' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%A7%84%EA%B0%80%EC%99%80%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0' }],
       tags: ['indoor', 'sunday']
     },
 
@@ -373,7 +373,7 @@ window.LOCAL_DATA = (() => {
       hours: '화~일 10:30~22:00', closed: '월요일 휴무',
       price: '저렴 · 늦게까지',
       addr: '일원로5길 10',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5874744380662989369' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%20%EC%9D%B8%EB%8D%94%EB%AC%B4%EB%93%9C%20%EC%9D%BC%EC%9B%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -383,7 +383,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 12:00~21:30 (일 ~20:00)', closed: '',
       price: '저렴',
       addr: '일원로5길 7',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=3649452151021773921' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%9B%90%EB%8F%99%20%ED%94%8C%EB%A3%AC' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -414,7 +414,7 @@ window.LOCAL_DATA = (() => {
       hours: '월~금 07:00~22:00 / 주말 08:00~22:00', closed: '',
       price: '체인 · 좌석 넓음',
       addr: '일원로 115',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14073368685044507331' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%ED%8F%B4%EB%B0%94%EC%85%8B%20%EC%9D%BC%EC%9B%90%EC%97%AD%EC%A0%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -424,7 +424,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 09:00~18:00 (토 ~17:00)', closed: '',
       price: '중간대',
       addr: '일원로 120 샘터마을아파트 후문 상가',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10574363810845643970' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%A1%9C%EC%99%80%EC%9D%B4%EB%93%9C%20%EC%9D%BC%EC%9B%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -449,7 +449,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 07:30~18:00 (주말 08:00~)', closed: '',
       price: '저렴 · 베이커리',
       addr: '개포로22길 43',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5895281142117216899' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%AF%B8%EB%8B%88%EB%A7%90%EB%A0%88%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EA%B0%9C%ED%8F%AC%EC%A0%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -459,7 +459,7 @@ window.LOCAL_DATA = (() => {
       hours: '월~목 09:30~17:30 · 금·토 11:00~18:00', closed: '일요일 휴무', sundayClosed: true,
       price: '저렴',
       addr: '개포로21길 7 1층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=12540711418923224794' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EA%B8%80%EB%A6%B0%EC%BB%A4%ED%94%BC%20%EA%B0%9C%ED%8F%AC%EB%8F%99' }],
       tags: ['indoor']
     },
     {
@@ -469,7 +469,7 @@ window.LOCAL_DATA = (() => {
       hours: '평일 08:00~18:00', closed: '토·일 휴무', sundayClosed: true,
       price: '저렴 → 주말엔 가지 말 것',
       addr: '개포4동 1187-4',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5150474991633595229' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%96%B5%EC%85%89%ED%8A%B8%EC%BB%A4%ED%94%BC%20%EC%96%91%EC%9E%AC%EC%A0%90' }],
       tags: ['indoor']
     },
     {
@@ -479,7 +479,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 09:00~19:00 (주말 ~20:00)', closed: '',
       price: '저렴 · 양재천 변',
       addr: '서초구 양재천로 111',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17403071345411824357' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%96%91%EC%9E%AC%EB%8F%99%20%EB%96%BC%EB%A5%B4%EB%93%9C%EC%B9%B4%ED%8E%98%20%EC%96%91%EC%9E%AC%EC%A0%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -489,7 +489,7 @@ window.LOCAL_DATA = (() => {
       hours: '평일 08:00~17:00 · 주말 08:00~19:00', closed: '',
       price: '저렴',
       addr: '서초구 양재천로7길 1',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=15186853223938577704' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%96%91%EC%9E%AC%EB%8F%99%20%EC%B9%B4%ED%8E%98%20%EB%AA%A8%ED%98%B8' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -499,7 +499,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 10:00~24:00', closed: '',
       price: '저렴',
       addr: '서초구 양재천로 95-2',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=13449634384459347673' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%96%91%EC%9E%AC%EB%8F%99%20%EC%84%B8%EC%BB%A8%EB%B8%8C%EB%A0%88%EC%8A%A4' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -509,7 +509,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 09:00~22:00', closed: '',
       price: '중간대',
       addr: '논현로26길 46',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=4678834888059154342' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%EC%8A%A4%EC%BB%A4%ED%94%BC%20%EB%B3%B8%EC%A0%90' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -519,7 +519,7 @@ window.LOCAL_DATA = (() => {
       hours: '평일 08:00~23:00 / 주말 10:00~23:00', closed: '',
       price: '중간대',
       addr: '논현로28길 34',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=15566726929143459215' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8B%AC%EC%9E%AC%20%EB%8F%84%EA%B3%A1' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -529,7 +529,7 @@ window.LOCAL_DATA = (() => {
       hours: '화~목 12:00~20:00 · 금~일 12:00~21:00', closed: '월요일 휴무',
       price: '중간대',
       addr: '도곡동 454-10 3층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=8177490455809448270' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%8F%84%EA%B3%A1%EB%8F%99%20%EB%A3%B8%EC%84%9C%EB%B9%84%EC%8A%A4301' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -539,7 +539,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 09:00~22:00', closed: '',
       price: '중간대',
       addr: '논현로26길 30-8',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=4397664105793172203' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%8F%84%EA%B3%A1%EB%8F%99%20%EC%B9%B4%ED%8E%98%EB%B9%84%EB%B0%80' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -549,7 +549,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 09:30~23:30 (라스트오더 23:00)', closed: '',
       price: '브런치 21,900원대 · 아메리카노 5,900원 (2026-08 블로그)',
       addr: '석촌호수로 258 잠실아르누보팰리스 1층 105호',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5327346516937710564' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%93%9C%EB%A1%9C%EC%9E%89%20%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98' }],
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
         '유아의자·예약 가능',
@@ -565,7 +565,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 10:30~22:30 (금~일 ~23:00)', closed: '',
       price: '중간대',
       addr: '석촌호수로 258 101호',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=742028077217846837' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EC%8B%9C%EB%82%98%EB%AA%AC%20%EC%86%A1%ED%8C%8C' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -575,7 +575,7 @@ window.LOCAL_DATA = (() => {
       hours: '09:00~17:00 (주말 ~19:00)', closed: '',
       price: '중간대',
       addr: '석촌호수로 230',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=16387784905417461723' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9C%84%EC%BB%A4%ED%8C%8C%ED%81%AC%20%EC%9B%A8%EC%8A%A4%ED%8A%B8%20%EC%84%9D%EC%B4%8C' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -585,7 +585,7 @@ window.LOCAL_DATA = (() => {
       hours: '11:00~22:00', closed: '',
       price: '저렴',
       addr: '석촌동 172-24 2층',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=719173302042979083' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%20%EC%9D%B4%ED%81%B4%EB%A6%BD%EC%8A%A4%20%EC%84%9D%EC%B4%8C' }],
       tags: ['indoor', 'sunday']
     },
     {
@@ -763,7 +763,7 @@ window.LOCAL_DATA = (() => {
       price: '저렴(Google) · 스타벅스 체인',
       addr: '영동대로 215',
       reach: '집에서 도보 38분 / 2.4km · 양재천(영동6교)에서 도보 16분 / 0.9km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17232186815720649193' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%ED%95%99%EC%97%AC%EC%9A%B8%EC%97%AD%EC%A0%90' }],
       phone: '1522-3232',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1136,7 +1136,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 24시간', closed: '',
       addr: '서울특별시 성동구 뚝섬로 273',
       reach: '서울숲역 3번 출구 도보 약 5분 (서울숲컨서번시 공식) · 4번 출구 약 2분 (2026-10)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=15968524466520016538' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2' }],
       phone: '02-460-2905',
       tags: ['stroller', 'sunday', 'kids'],
       tips: [
@@ -1154,7 +1154,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 24시간', closed: '',
       addr: '서울특별시 광진구 강변북로 139',
       reach: '7호선 자양(뚝섬한강공원)역 2·3번 출구 바로 연결(도보 1분, 2026-10) · 서울숲에서 편도 약 3.5km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9887225714262480147' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90' }],
       phone: '02-3780-0521',
       tags: ['stroller', 'sunday', 'kids'],
       tips: [
@@ -1171,7 +1171,7 @@ window.LOCAL_DATA = (() => {
       price: '다락 오므라이스 17,000원 · 다락 로제 파스타 19,000원 · 시그니처 목살 스테이크 24,000원 · 카츠 산도 12,000원 (네이버 플레이스 등록 2026-10-13)',
       addr: '서울특별시 성동구 뚝섬로9길 20 2층',
       reach: '성수역 3번 출구 도보 10분 / 575m (eatrank 2026-10-13)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=6861061915008956218' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%B1%EC%88%98%EB%8B%A4%EB%9D%BD' }],
       phone: '02-467-9197',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1189,7 +1189,7 @@ window.LOCAL_DATA = (() => {
       price: '본품 스시(10pcs) 19,900원 · 특품 스시 25,900원 · 절품 스시 32,900원 · 스시와 차돌우동 정식 25,900원 (2026-04~07 블로그·뽈레)',
       addr: '서울특별시 성동구 서울숲6길 13 1층 (Forest 성수)',
       reach: '서울숲역 5번 출구 도보 5~7분 · 뚝섬역 8번 출구 도보 4~6분 (2026 블로그)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10087872493197738665' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EB%8F%84%EC%BF%A0%20%EC%84%B1%EC%88%98' }],
       phone: '070-8883-2230',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1206,7 +1206,7 @@ window.LOCAL_DATA = (() => {
       price: '명란바질오일파스타 17,000원 · 야끼니쿠동 14,000원 · 경양식 돈가츠 13,000원 · 가츠덮밥 12,000원 (네이버 플레이스 등록 2026-10-13)',
       addr: '서울특별시 성동구 서울숲4길 16-20',
       reach: '서울숲역 5번 출구 도보 7분 / 447m (eatrank 2026-10-13)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=1601537891802022307' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%ED%86%A0%EB%A7%88%20%EC%84%B1%EC%88%98' }],
       phone: '0507-1335-6548',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1223,7 +1223,7 @@ window.LOCAL_DATA = (() => {
       price: '쌈밥정식 15,000원 · 비빔밥불고기정식 15,000원 · 한우떡갈비정식 17,000원 · 숨뼈국 12,000원 (식신·GAJA 2026)',
       addr: '서울특별시 성동구 서울숲2길 44-12',
       reach: '서울숲역 5번 출구 인근 (직선 약 318m, GAJA)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=496188655814551911' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%ED%95%A0%EB%A8%B8%EB%8B%88%EC%9D%98%20%EB%A0%88%EC%8B%9C%ED%94%BC%20%EC%84%B1%EC%88%98' }],
       phone: '02-467-5101',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1241,7 +1241,7 @@ window.LOCAL_DATA = (() => {
       price: '망고스틴 수플레 28,000원 · 생망고 수플레 23,000원 · 딸기 수플레 22,000원 · 더치 아메리카노 6,000원 (네이버 플레이스 등록 2026-10-13)',
       addr: '서울특별시 성동구 서울숲2길 44-13 1층',
       reach: '서울숲역 5번 출구 도보 5분 / 316m (eatrank 2026-10-13)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14170008591868291551' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/5to7%20%EC%84%B1%EC%88%98' }],
       phone: '070-4127-7616',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1258,7 +1258,7 @@ window.LOCAL_DATA = (() => {
       price: '팡도르 6,000원 · 앙버터 5,500원 · 소금빵 3,000원 · 아메리카노 5,500원 · 카페라떼·플랫화이트 6,000원 · 이 초콜릿 라떼는 최고라고 자부한다 7,000원 (식신·다이닝코드·2026-12 메뉴 정리)',
       addr: '서울특별시 성동구 아차산로9길 8',
       reach: '성수역 2번 출구 도보 2분 (KforAll 2026-10-01)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=16399518467326764911' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%96%B4%EB%8B%88%EC%96%B8%20%EC%84%B1%EC%88%98%EC%A0%90' }],
       tags: ['indoor', 'sunday'],
       tips: [
         '성수연무장길 카페 — 성수역 2번 출구에서 도보 2분(2026-10)',
@@ -1274,7 +1274,7 @@ window.LOCAL_DATA = (() => {
       price: 'Iced Americano 5,900원 · KSE Iced Latte 6,900원 · VanillaBeanShakerato 8,200원 · NOLA Float 8,300원 · Liege Waffle 6,800원 (다이닝코드·뽈레·디저트나우 2026-10)',
       addr: '서울특별시 성동구 아차산로 7',
       reach: '뚝섬역 1번 출구 도보 1~2분 / 약 60m (2023 블로그·Months in Seoul)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=18376277034207508011' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B8%94%EB%A3%A8%EB%B3%B4%ED%8B%80%20%EC%84%B1%EC%88%98' }],
       phone: '1533-6906',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1292,7 +1292,7 @@ window.LOCAL_DATA = (() => {
       price: '담백식빵 7,800원 · 리치식빵 8,400원 · 허니러스크 5,200원 · 초코허니러스크 5,800원 · 큐브커스터드 4,700원 · 큐브시나몬·큐브소보로 3,800원 · 딸기잼 9,800원 · 레몬스콘 3,600원 (뽈레·다이닝코드)',
       addr: '서울특별시 성동구 왕십리로 96',
       reach: '서울숲역 1번 출구 도보 3분 · 뚝섬역 7번 출구 도보 4분 (tripinfo)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17890184683707124798' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B0%80%EB%8F%84%20%EC%84%B1%EC%88%98%EC%A0%90' }],
       phone: '02-547-5051',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1310,7 +1310,7 @@ window.LOCAL_DATA = (() => {
       hours: '월~금 09:00~18:00 / 토·일 10:00~17:00', closed: '',
       addr: '서울특별시 강남구 도산대로45길 20',
       reach: '압구정역 2·3번 출구 약 882m (비짓서울) · 압구정로데오역에서 직선 약 0.56km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10914474270774753225' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90' }],
       phone: '02-3423-6285',
       tags: ['stroller', 'sunday', 'kids'],
       tips: [
@@ -1327,7 +1327,7 @@ window.LOCAL_DATA = (() => {
       hours: '상시 통행 (점포별 영업시간 별도)', closed: '',
       addr: '서울특별시 강남구 압구정로 120 일대 (가로수길)',
       reach: '신사역(3호선·신분당선) 8번 출구 454m (비짓서울 2026-11) · 압구정역 4번 출구도 가까움',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9446918834213037435' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8B%A0%EC%82%AC%EB%8F%99%20%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8' }],
       tags: ['stroller', 'sunday'],
       tips: [
         '신사역 8번 출구에서 454m · 압구정로 120 일대 (비짓서울 2026-11-20 수정)',
@@ -1343,7 +1343,7 @@ window.LOCAL_DATA = (() => {
       price: '차돌깻잎들기름파스타 21,500원 · 갈비라구청양파스타 23,500원 · 숯불대창돌솥파스타 26,500원 · 트러플치즈뇨끼 29,000원 (다이닝코드·뽈레)',
       addr: '서울특별시 강남구 언주로164길 17 지하 1층',
       reach: '압구정역·압구정로데오역에서 도보 10분 이상 (뽈레 후기) · 압구정역 직선 약 0.50km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=18012522932514166094' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%B4%ED%83%9C%EB%A6%AC%EA%B5%AD%EC%8B%9C%20%EB%8F%84%EC%82%B0' }],
       phone: '02-542-0950',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1360,7 +1360,7 @@ window.LOCAL_DATA = (() => {
       price: '로스카츠(등심) 17,000원 · 히레카츠(안심) 19,000원 · 믹스카츠 23,000원 · 카츠카레 13,000원 (식신·2026-04 블로그)',
       addr: '서울특별시 강남구 선릉로153길 36 1층',
       reach: '압구정로데오역 도산공원 앞 (2026-04 블로그) · 직선 약 0.25km',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10386978876485477215' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98%20%EC%8B%A0%EC%82%AC' }],
       phone: '02-547-3903',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1377,7 +1377,7 @@ window.LOCAL_DATA = (() => {
       price: '전통 히로시마 오코노미야키 16,000원 · 핫쵸 히로시마 오코노미야키 18,000원 · 소유 야끼소바 14,000원 · 야끼교자 8,000원 (식신·eatrank 2026-10-13)',
       addr: '서울특별시 강남구 도산대로15길 32-10 지하 1층',
       reach: '신사역 8번 출구 도보 10분 / 638m (eatrank 2026-10-13)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=16162475139070930304' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%ED%95%AB%EC%B5%B8%20%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8' }],
       phone: '070-7793-3880',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1394,7 +1394,7 @@ window.LOCAL_DATA = (() => {
       price: '북경오리 반마리 39,000원 · 한마리 76,000원 · 핫팟(훠궈) 29,000원 · 마라 라구 에그누들 볶음 14,000원 (식신·뽈레)',
       addr: '서울특별시 강남구 언주로168길 40 지하 1층',
       reach: '도산공원 인근 · 압구정역에서 직선 약 0.54km (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5526365337147727103' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%AF%B8%EB%A6%BC%EC%96%91%EC%9E%A5%20%EC%95%95%EA%B5%AC%EC%A0%95' }],
       phone: '010-8226-4818',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1411,7 +1411,7 @@ window.LOCAL_DATA = (() => {
       price: '통메론케이크 9,800원 · 오리지널 크루아상 4,500원 · 고메버터 소금빵 3,400원 · 공명라떼 6,500원 · 아메리카노 5,000원 · 카페라떼 6,000원 (네이버 플레이스 등록 2026-10-13, eatrank)',
       addr: '서울특별시 강남구 도산대로15길 32-4',
       reach: '신사역 8번 출구 도보 9분 / 616m (eatrank 2026-10-13)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=15343517166260336649' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%20%EA%B3%B5%EB%AA%85%20%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8' }],
       phone: '070-4115-0777',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1428,7 +1428,7 @@ window.LOCAL_DATA = (() => {
       price: '아메리카노·롱블랙 5,500원 · 플랫화이트 5,800원 · 카페라떼 6,000원 · 시나몬카푸치노 6,800원 · 소금빵 3,500원 · 버터떡 2,500원 · 시나몬 바나나 머핀 5,800원 · 두바이쫀득쿠키 7,000원 (식신)',
       addr: '서울특별시 강남구 논현로159길 46-6 지하 1층',
       reach: '신사역 8번 출구에서 직선 약 0.45km (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14200278395482431544' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%89%B4%EC%8A%A4%ED%8B%B8%ED%8E%98%EC%9D%B4%ED%8D%BC%EC%BB%A4%ED%94%BC%20%EC%8B%A0%EC%82%AC' }],
       phone: '010-2764-3377',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1445,7 +1445,7 @@ window.LOCAL_DATA = (() => {
       price: '에스프레소 4,500원 · 아메리카노 6,500원 · 라떼·카푸치노·플랫화이트 7,000원 · 말차 라떼 7,500원 · 여우 쿠키 3,500원 · 초콜릿 타르트 15,000원 · 레몬 치즈 케이크 8,000원 (뽈레)',
       addr: '서울특별시 강남구 가로수길 23',
       reach: '신사역 8번 출구에서 직선 약 0.43km (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=8605707474359390456' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%20%ED%82%A4%EC%B8%A0%EB%84%A4%20%EC%84%9C%EC%9A%B8' }],
       phone: '02-540-5559',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1462,7 +1462,7 @@ window.LOCAL_DATA = (() => {
       price: '당근케이크 9,900원 · 말차 당근케이크 10,500원 · 카페아메리카노 7,200원 · 카페라떼 7,900원 · 카페아인슈페너라떼 8,800원 · 클래식 블루베리 와플 11,900원 · 와플 브런치 세트 16,500원 (다이닝코드·뽈레·2026-10 메뉴판)',
       addr: '서울특별시 강남구 도산대로45길 10-4 1층',
       reach: '도산공원 옆 · 압구정역에서 직선 약 0.70km (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17591378484120530721' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%B8%EC%8B%9C%EC%85%80%EB%9D%BC%20%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90' }],
       phone: '02-3448-7100',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1479,7 +1479,7 @@ window.LOCAL_DATA = (() => {
       hours: '상시 통행 (점포별 영업시간 별도)', closed: '',
       addr: '경기도 성남시 분당구 정자동 12-2 일대 (정자일로 210~240 · 정자일로213번길)',
       reach: '정자역(신분당선·수인분당선) 5번 출구 도보 4분 / 264m (Google Maps 2026-12-28)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9712126622827428366' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%A0%95%EC%9E%90%EB%8F%99%20%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC' }],
       tags: ['stroller', 'sunday', 'kids'],
       tips: [
         '정자역 5번 출구에서 도보 4분(264m) — 정자일로 210~240과 정자일로213번길 일대에 카페·베이커리·식당이 골목으로 모여 있다(Google Maps 2026-12-28).',
@@ -1494,7 +1494,7 @@ window.LOCAL_DATA = (() => {
       hours: '매일 24시간', closed: '',
       addr: '경기도 성남시 분당구 율동 399',
       reach: '정자역에서 버스 17번 약 51분 (13:10→13:50) · 집에서 수인분당선 대모산입구역→서현역→602-1A 약 75분 (Google Maps 2026-12-28)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14861262385647357070' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B6%84%EB%8B%B9%20%EC%9C%A8%EB%8F%99%EA%B3%B5%EC%9B%90' }],
       phone: '031-702-8713',
       tags: ['stroller', 'sunday', 'kids'],
       tips: [
@@ -1512,7 +1512,7 @@ window.LOCAL_DATA = (() => {
       price: '제주흑돼지 클래식세트 89,000원 · 프리미엄세트 129,000원 · 제주흑돼지 오겹살(200g) 24,000원 · 특목살(200g) 24,000원 · 김치찌개 10,000원 · 딱새우 라면 9,000원 · 물냉면 8,000원 (네이버 플레이스 등록 2026-10-10)',
       addr: '경기도 성남시 분당구 정자일로 240 월드프라자 1층 102호, 103호',
       reach: '정자역 5번 출구 도보 9분 / 546m (eatrank 2026-10-10)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17977370085666313571' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%81%B4%EB%9E%98%EC%8B%9D%20%EC%A0%95%EC%9E%90' }],
       phone: '031-726-4295',
       tags: ['indoor', 'kids'],
       tips: [
@@ -1529,7 +1529,7 @@ window.LOCAL_DATA = (() => {
       price: '서울식옛날한우불고기 22,000원 · 한우불고기 정식 19,000원 · 전통갈비찜 49,000원 (식신)',
       addr: '경기도 성남시 분당구 느티로 27 하나프라자 2층 209호',
       reach: '정자역 5번 출구 직선 약 250m (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=1395018339913025127' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%AF%B8%EC%8B%9D%EA%B4%80%20%EC%A0%95%EC%9E%90' }],
       phone: '0507-1313-8121',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1546,7 +1546,7 @@ window.LOCAL_DATA = (() => {
       price: '매운등갈비찜 17,000원 · 간장등갈비찜 17,000원 · 효원제육한상 9,900원 · 곤드레나물밥(2인) 6,000원 · 메밀전 3,000원 · 계란찜 4,000원',
       addr: '경기도 성남시 분당구 느티로69번길 6-3 (정자동 66-11 1층)',
       reach: '정자역 5번 출구 410m (맛로케이션)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14569722584691520940' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%ED%9A%A8%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%A0%95%EC%9E%90' }],
       phone: '031-715-4943',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1563,7 +1563,7 @@ window.LOCAL_DATA = (() => {
       price: '런치 오마카세 40,000원 · 디너 오마카세 80,000원 (식신·다이닝코드·2025-03 블로그)',
       addr: '경기도 성남시 분당구 정자일로213번길 18 성원상떼뷰 리젠시 201동 102호',
       reach: '정자동 카페거리 안 · 정자역 5번 출구 직선 약 450m (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=8924290375513598146' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%96%B8%20%EC%A0%95%EC%9E%90' }],
       phone: '010-7132-9069',
       tags: ['indoor'],
       tips: [
@@ -1580,7 +1580,7 @@ window.LOCAL_DATA = (() => {
       price: '버터샌드 3,200원 · 크림브륄레 버터샌드 3,500원 · 초코 버터샌드 3,500원 · 버터 슈페너 6,500원 · 쉘터 슈페너 6,000원 · 버터바 4,700원 · 르뱅쿠키 4,600원 · 버터케이크 8,200원 (네이버 플레이스 등록 2026-10-25)',
       addr: '경기도 성남시 분당구 정자일로 210 1단지상가 107호 (정자동 14-3)',
       reach: '정자역 5번 출구 도보 5분 / 326m (eatrank 2026-10-25)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=2835830363620791968' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B2%84%ED%84%B0%EC%95%A4%EC%89%98%ED%84%B0%20%EC%A0%95%EC%9E%90' }],
       phone: '070-8633-3221',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -1597,7 +1597,7 @@ window.LOCAL_DATA = (() => {
       price: '대표 메뉴·가격 미확인',
       addr: '경기도 성남시 분당구 정자동 12-2 성원상떼뷰아파트 201동 105호',
       reach: '정자동 카페거리 안 · 정자역 5번 출구 직선 약 450m (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=1037473345126825928' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EC%97%A0%20%EC%A0%95%EC%9E%90' }],
       phone: '031-715-0319',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1614,7 +1614,7 @@ window.LOCAL_DATA = (() => {
       price: '수제팥빵·까눌레 3,000원 · 크로와상·라우겐크로와상·버터프레첼·바게트 4,000원 · 앙버터 5,000원 · 마카롱 2,500원 · 티라미스 8,000원 · 파운드 13,000원 · 딸기생크림 39,000원 (식신·뽈레·다이닝코드)',
       addr: '경기도 성남시 분당구 느티로 27 하나플라자 1층 (정자동 15-7)',
       reach: '정자역 5번 출구 직선 약 250m (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=2895351286852392882' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B8%8C%EB%A0%88%EC%A0%A0%ED%8A%B8%20%EC%A0%95%EC%9E%90' }],
       phone: '010-7223-4783',
       tags: ['indoor', 'sunday'],
       tips: [
@@ -1631,7 +1631,7 @@ window.LOCAL_DATA = (() => {
       price: '우유실타래빙수(1~2인) 16,900원 · 말차빙수 21,900원 · 애플망고빙수 36,900원 (가자고서치 2026-11-02)',
       addr: '경기도 성남시 분당구 황새울로12번길 1-3 (정자동 152-2)',
       reach: '정자역 5번 출구 직선 약 830m (도보 시간 미확인)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5582851020172538411' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%95%A1%ED%81%90%ED%95%9C%20%EC%A0%95%EC%9E%90' }],
       phone: '031-713-0398',
       tags: ['indoor', 'sunday', 'kids'],
       tips: [
@@ -4452,7 +4452,7 @@ window.LOCAL_DATA = (() => {
       access: '2·8호선 잠실역 2·3번 출구 도보 5분 / 8·9호선 석촌역',
       fromHome: '약 38분 (강남05→송파역→303, 잠실역)',
       rating: 4.5, reviews: 5177, hours: '24시간', addr: '송파구 송파나루길 206',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=13750433432067094988' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98' }],
       tips: [
         '한 바퀴 2.5km · 100m 간격으로 트랙 길이·보행자 방향 표시(서울 공식관광)',
         '주변 롯데월드타워·카페거리 — 러닝 후 카페 한 잔 동선이 자연스럽다(서울 공식관광)',
@@ -4469,7 +4469,7 @@ window.LOCAL_DATA = (() => {
       access: '3호선 학여울역 1번 출구 → 대치교 방향 / 분당선 개포동역 2·3번 출구 약 100m',
       fromHome: '도보 31분 / 1.9km (영동6교)',
       rating: 4.3, reviews: 15, hours: '이용시간 제한 없음 (서울시 안내)', addr: '강남구 개포동 648 (영동6교 옆)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=10179071964827552938' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%96%91%EC%9E%AC%EC%B2%9C%20%EC%98%81%EB%8F%996%EA%B5%90' }],
       tips: [
         '서울둘레길 강남구 양재천 코스 7.8km / 약 2시간 / 초급 · 유모차·휠체어 이용 가능(서울시 안내)',
         '이동식 화장실 영동2·3·4·6교, 고정식 학여울공원·출발마당 — 미리 들르기',
@@ -4503,7 +4503,7 @@ window.LOCAL_DATA = (() => {
       access: '3·7·9호선 고속터미널역 8-1·8-2번 출구 · 안내센터 02-3780-0541',
       fromHome: '약 39분 (3호선 대청역 → 고속터미널)',
       rating: 4.4, reviews: 7996, hours: '24시간', addr: '서초구 신반포로11길 40',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=17126176669691147798' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B0%98%ED%8F%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90' }],
       tips: [
         '서울시 공원 길이 7.2km — 반포대교 잠수교 왕복이 약 1.5km라 거리 조절이 쉽다(Runflake)',
         '분수 운영 시간대엔 사람이 몰림 — 속도 훈련은 한산한 시간에(공원 안내 정리)',
@@ -4520,7 +4520,7 @@ window.LOCAL_DATA = (() => {
       access: '5호선 여의나루역(공원 바로 옆) · 안내센터 02-3780-0561',
       fromHome: '약 66분 (3호선 대청역 → 고속터미널 → 360번 버스)',
       rating: 4.5, reviews: 18553, hours: '24시간', addr: '영등포구 여의동로 330',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=11878392033566344492' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%97%AC%EC%9D%98%EB%8F%84%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90' }],
       tips: [
         '서울시 공원 길이 8.4km · 5호선 여의나루역이 공원에 붙어 있다(Runflake)',
         '여의나루역 러너스테이션(2024-05 개소) — 물품보관함 58개·탈의실(Runflake 2024-08)',
@@ -4536,7 +4536,7 @@ window.LOCAL_DATA = (() => {
       access: '7호선 뚝섬유원지역 · 자양역(7호선) 2·3번 출구 · 안내센터 02-3780-0521',
       fromHome: '약 48분 (강남06→삼성역→2호선 건대입구)',
       rating: 4.6, reviews: 811, hours: '24시간', addr: '광진구 강변북로 139',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9887225714262480147' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90' }],
       tips: [
         '한강공원 4곳 중 가장 긴 공원 길이 11.5km(서울시 미래한강본부)',
         '체력단련장·X게임장·인공암벽장 등 운동시설(공원 소개)',
@@ -4552,7 +4552,7 @@ window.LOCAL_DATA = (() => {
       access: '2호선 잠실나루역 3·4번 출구 도보 8분 · 2·8호선 잠실역 5·6번 출구 도보 15분 · 안내센터 02-3780-0511',
       fromHome: '약 47분 (강남05→송파역→3317)',
       rating: 4.5, reviews: 4445, hours: '24시간', addr: '송파구 한가람로 65',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=9176166987598102470' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9E%A0%EC%8B%A4%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90' }],
       tips: [
         '서울시 공원 길이 4.8km — 끝~끝 왕복 9.6km로 10km 안쪽(서울시 미래한강본부)',
         '트랙광장·청소년광장·체력단련장 · 잠실종합운동장 인접',
@@ -4570,7 +4570,7 @@ window.LOCAL_DATA = (() => {
       access: '4호선 명동역(케이블카 쪽 끝) · 국립극장 앞 정류장(반대쪽 끝) · 남산 순환버스',
       fromHome: '약 50분 (3호선 대청역 → 충무로 → 4호선 명동역)',
       rating: 4.7, reviews: 2710, hours: '24시간', addr: '중구 삼일대로 231',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=6087123368962069807' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%20%EB%B6%81%EC%B8%A1%EC%88%9C%ED%99%98%EB%A1%9C' }],
       tips: [
         '서울시 남산둘레길 7.5km 중 가장 많이 뛰는 구간 — 편도 약 3.4km(러닝 가이드 2026-12 확인)',
         '차량·자전거 통행 금지, 포장길 — 국립극장 쪽과 케이블카 쪽이 양 끝',
@@ -4586,7 +4586,7 @@ window.LOCAL_DATA = (() => {
       access: '1·2호선 시청역 · 5호선 광화문역(청계광장) · 2호선 을지로입구역',
       fromHome: '약 58분 (3호선 대청역 → 종로3가 → 1호선 시청역)',
       rating: 4.6, reviews: 11477, hours: '24시간', addr: '서울 종로구 (청계광장~)',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=13656878272694669012' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C%20%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5' }],
       tips: [
         '복원 구간 5.84km · 다리 22개 — 도로보다 낮아 신호등 없음(한국관광공사·서울시설공단 개요)',
         '비 많이 온 뒤엔 출입 통제될 수 있음(서울시 안내 정리)',
@@ -4603,7 +4603,7 @@ window.LOCAL_DATA = (() => {
       access: '수인분당선 서울숲역 3번 출구 · 2호선 뚝섬역',
       fromHome: '약 54분 (4312→145 버스, 서울숲)',
       rating: 4.6, reviews: 11135, hours: '24시간', addr: '성동구 뚝섬로 273',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=15968524466520016538' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2' }],
       tips: [
         '서울시 테마산책길 공원길 2km · 순환 1.4~2.5km(무브노트 정리)',
         '서울숲~뚝섬한강공원 편도 약 3.5km — 3~10km로 조절(한겨레 2025-07)',
@@ -4619,7 +4619,7 @@ window.LOCAL_DATA = (() => {
       access: '버스 환승(6011 등) · 가장 가까운 지하철역은 미확인',
       fromHome: '약 69분 (3호선 대청역 → 안국역 → 6011번 버스)',
       rating: 4.5, reviews: 4802, hours: '24시간', addr: '강북구 월계로 173',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=2062050188270673990' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B6%81%EC%84%9C%EC%9A%B8%EA%BF%88%EC%9D%98%EC%88%B2' }],
       tips: [
         '북서울꿈의숲 러닝코스 2.3km 순환(무브노트) · 서울시 테마산책길 나들길 4.7km',
         '지하철역이 멀어 버스 환승이 필요 — 집에서는 3호선 안국역에서 6011번(10:56→11:06)',
@@ -4637,7 +4637,7 @@ window.LOCAL_DATA = (() => {
       access: '5호선 미사역 → 미사경정공원 도보 약 11분(0.7km)',
       fromHome: '약 62분 (3호선 대청역 → 8호선 천호 → 5호선 미사)',
       rating: 4.5, reviews: 1909, hours: '매일 05:00~20:00 (미사경정공원)', addr: '경기 하남시 미사대로 505',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14871688409270301298' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%AF%B8%EC%82%AC%EA%B2%BD%EC%A0%95%EA%B3%B5%EC%9B%90' }],
       tips: [
         '하남시 러닝 가이드(2026-05): 미사경정공원 광장→수변 산책길→조정경기장 약 4~6km · 미사호수공원 순환→망월천 약 5~6km',
         '미사호수공원 산책로 5.6km(하남시 2025-02) · 조정호수 길이 2.2km·폭 140m(러닝온)',
@@ -4653,7 +4653,7 @@ window.LOCAL_DATA = (() => {
       access: '신분당선 광교중앙역(원천호수)·상현역(신대호수) 도보 약 20분 · 제1주차장(광교호수로 75)',
       fromHome: '약 70분 (3호선 대청역 → 양재 → 신분당선 상현역)',
       rating: 4.6, reviews: 6170, hours: '24시간', addr: '경기 수원시 영통구 광교호수로 102',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=1557680727288426148' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EA%B4%91%EA%B5%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90' }],
       tips: [
         '수원시 안내: 순환보행로 6.5km(원천호수 3km + 신대호수 3.5km)',
         '주말엔 산책 인파로 붐빔(러닝온) — 야간 조명이 좋아 퇴근 후 러닝에 무난',
@@ -4670,7 +4670,7 @@ window.LOCAL_DATA = (() => {
       access: '3호선 정발산역 도보 약 11분(0.7km)',
       fromHome: '약 102분 (3호선 대청역 → 정발산역 직통)',
       rating: 4.6, reviews: 6205, hours: '연중무휴 무료 개방 (러닝온 2026-10)', addr: '경기 고양시 일산동구 호수로 595',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=16332245652735139565' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9D%BC%EC%82%B0%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90' }],
       tips: [
         '고양시 안내: 일주순환 자전거길 4.7km · 산책길 1번 2.8km·2번 2.7km·3번 1.0km · 메타세쿼이아길 1.7km',
         '한 바퀴 4.7km 수치는 자전거길 기준 — 산책로 주행 거리는 달라질 수 있음(런맵 2026-09)',
@@ -4687,7 +4687,7 @@ window.LOCAL_DATA = (() => {
       access: '수인분당선 야탑·이매·서현·수내·정자역이 하천을 따라 · 탄천종합운동장 주차 884대',
       fromHome: '약 42분 (수인분당선 대모산입구역 → 수내역)',
       rating: 4.5, reviews: 77, hours: '24시간', addr: '경기 성남시 분당구 정자1동 탄천 일대',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=5871461380539844082' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EB%B6%84%EB%8B%B9%20%ED%83%84%EC%B2%9C' }],
       tips: [
         '성남시 구간 15.70km — 분당선 야탑·이매·서현·수내·정자·미금·오리역이 하천을 따라(런픽 2026-08)',
         '탄천종합운동장 앞에서 정자 방면 2.5km 왕복 5km, 정자 지나 미금까지 늘릴 수 있음',
@@ -4704,7 +4704,7 @@ window.LOCAL_DATA = (() => {
       access: '출발 율동공원 B주차장(무브노트) · 정자역에서 버스 17번 약 51분 · 서현역에서 602-1A 약 24분 · 화장실 5곳·카페 4곳 반경 500m(루트핏)',
       fromHome: '약 75분 (수인분당선 대모산입구역→서현역→602-1A) · 정자역에서 환승하면 버스 17번 약 51분',
       rating: 4.6, reviews: 3389, hours: '매일 24시간', addr: '경기 성남시 분당구 율동 399',
-      maps: [{ label: '지도 열기 ↗', url: 'https://maps.google.com/?cid=14861262385647357070' }],
+      maps: [{ label: '네이버 지도 ↗', url: 'https://map.naver.com/p/search/%EC%9C%A8%EB%8F%99%EA%B3%B5%EC%9B%90' }],
       tips: [
         '성남시 2026년 공원 안내 호수 주변 산책로 1.8km — 러닝온 1.8km(2026-10-20 확인), 무브노트 경로선 3.9km·안내 1.8~2km·2.5km는 잘못된 정보라는 후기',
         '호수를 거의 한 바퀴 돌면 번지점프대로 빠지고 책테마파크·황톳길이 나온다 — 책테마파크 옆 오르막 산길로 업힐 훈련 가능(러닝온)',

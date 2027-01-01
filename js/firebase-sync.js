@@ -22,7 +22,7 @@ const OperationType = Object.freeze({
   WRITE: 'write',
 });
 
-const CATALOG_VERSION = 2;
+const CATALOG_VERSION = 3;
 const CATALOG_SECTIONS = ['meta', 'courses', 'places', 'running', 'sketch'];
 const unsubscribers = [];
 
