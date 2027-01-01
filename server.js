@@ -21,7 +21,8 @@ app.use((req, res, next) => {
   if (
     req.path.startsWith('/assets/') ||
     req.path.startsWith('/data/') ||
-    req.path.startsWith('/js/')
+    req.path.startsWith('/js/') ||
+    /\.[^/]+$/.test(req.path)
   ) {
     return res.status(404).end();
   }

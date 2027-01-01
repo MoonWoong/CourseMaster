@@ -649,6 +649,9 @@
       height: 210px;
       width: 100%;
     }
+    html[data-theme="night"] .leaflet-tile {
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
     .map-toggle-btn {
       align-self: flex-start;
       height: 34px;
@@ -1369,7 +1372,7 @@
               </div>
               <div class="icon-tags">
                 ${s.surface ? `<span class="itag">${esc(s.surface)}</span>` : ""}
-                ${s.transit ? `<span class="itag">🚇 ${esc(s.transit)}</span>` : ""}
+                ${(s.transit || s.access) ? `<span class="itag">🚇 ${esc(s.transit || s.access)}</span>` : ""}
                 ${s.level ? `<span class="itag">${esc(s.level)}</span>` : ""}
               </div>
               ${s.desc ? `<p class="card-sub">${esc(s.desc)}</p>` : ""}
@@ -1422,7 +1425,7 @@
       function renderCoursesView() {
         const filtered = COURSES.filter((c) => {
           if (ui.chip !== "all" && !(c.tags || []).includes(ui.chip)) return false;
-          if (ui.area !== "all" && !areaMatches({ area: c.title + " " + (c.sub || "") }, ui.area)) return false;
+          if (ui.area !== "all" && !areaMatches({ area: c.title + " " + (c.subtitle || c.sub || "") }, ui.area)) return false;
           return true;
         });
 
@@ -1437,21 +1440,27 @@
         html += `<div class="courses-list">${filtered.map((c) => {
           const mapOpen = ui.openMaps.has(c.n);
           const hasPath = Boolean(COURSE_PATHS[c.n]);
+          const facts = [
+            ["이동", (c.cmp && c.cmp.move) || c.travel],
+            ["소요시간", c.duration],
+            ["도보·비중", (c.cmp && c.cmp.walk) || c.ratio],
+            ["유모차·아이", (c.cmp && c.cmp.stroller) || c.strollerKid],
+            ["대상", c.who],
+            ["예산·참고", c.cmp && c.cmp.cost]
+          ].filter(([, v]) => Boolean(v));
+          const steps = c.steps || c.timeline || [];
           return `
             <article class="course-card" id="course-${c.n}">
               <div class="course-head">
                 <span class="course-no">${c.n}</span>
                 <div>
                   <h3>${esc(c.title)}</h3>
-                  <p>${esc(c.sub || "")}</p>
+                  <p>${esc(c.subtitle || c.sub || "")}</p>
                 </div>
               </div>
               ${c.intro ? `<p style="margin:0;font-size:14px">${esc(c.intro)}</p>` : ""}
-              ${c.cmp ? `<div class="course-facts">
-                ${c.cmp.move ? `<div class="fact-box"><span>이동</span><b>${esc(c.cmp.move)}</b></div>` : ""}
-                ${c.cmp.walk ? `<div class="fact-box"><span>도보·강도</span><b>${esc(c.cmp.walk)}</b></div>` : ""}
-                ${c.cmp.cost ? `<div class="fact-box"><span>예산·참고</span><b>${esc(c.cmp.cost)}</b></div>` : ""}
-                ${c.cmp.stroller ? `<div class="fact-box"><span>유모차</span><b>${esc(c.cmp.stroller)}</b></div>` : ""}
+              ${facts.length ? `<div class="course-facts">
+                ${facts.map(([label, val]) => `<div class="fact-box"><span>${label}</span><b>${esc(val)}</b></div>`).join("")}
               </div>` : ""}
               ${hasPath ? `
                 <button type="button" class="map-toggle-btn" data-toggle-map="${c.n}">
@@ -1460,17 +1469,20 @@
                 ${mapOpen ? `<div class="minimap-wrap"><div class="minimap-canvas" id="minimap-${c.n}"></div></div>` : ""}
               ` : ""}
               <div class="timeline">
-                ${(c.steps || []).map((st, idx) => `
+                ${steps.map((st, idx) => {
+                  const targetId = st.goto || st.place;
+                  return `
                   <div class="tl-item">
                     <span class="tl-num">${idx + 1}</span>
                     <div class="tl-body">
-                      ${st.goto && BY_ID[st.goto]
-                        ? `<button type="button" class="tl-btn" data-goto="${esc(st.goto)}">${esc(st.name)} →</button>`
+                      ${targetId && BY_ID[targetId]
+                        ? `<button type="button" class="tl-btn" data-goto="${esc(targetId)}">${esc(st.name)} →</button>`
                         : `<div style="font-weight:600;font-size:14px">${esc(st.name)}</div>`}
                       ${st.note ? `<div class="tl-note">${esc(st.note)}</div>` : ""}
                     </div>
                   </div>
-                `).join("")}
+                `;
+                }).join("")}
               </div>
             </article>
           `;
@@ -1595,25 +1607,31 @@
 
           let rec = "야외 산책·러닝하기 무난해요 → <b>코스 1·2(마루공원·양재천) / 달터숲길</b>";
           weatherMode = { kind: "good", reason: "야외 활동 무난", badge: "" };
+          const wind = Math.round(cur.wind_speed_10m || 0);
           if (cur.precipitation > 0 || cur.weather_code >= 51) {
             rec = "비·눈 예보 → 실내 <b>코스 3(롯데월드몰) · 코스 6(코엑스몰)</b> 추천";
             weatherMode = { kind: "indoor", reason: "비·눈 예보 · 실내 우선", badge: "☔" };
           } else if (temp <= -5) {
             rec = "영하 강추위 → 실내 <b>코스 6(코엑스)</b> 또는 햇살 시간 짧게 산책";
             weatherMode = { kind: "indoor", reason: "강추위 · 실내 우선", badge: "🥶" };
+          } else if (wind >= 25) {
+            rec = "강풍 주의 → 바람 막히는 실내 <b>코스 3(롯데월드몰) · 코스 6(코엑스)</b> 추천";
+            weatherMode = { kind: "indoor", reason: "강풍 · 실내 우선", badge: "💨" };
           } else if (temp >= 28) {
             rec = "더운 날씨 → 그늘 좋은 <b>대모산 자락길</b> 또는 실내 카페 위주";
             weatherMode = { kind: "hot", reason: "더위 · 그늘·실내 우선", badge: "🌤" };
           }
-          document.getElementById("weatherRec").innerHTML = `${rec} (바람 ${Math.round(cur.wind_speed_10m)}km/h · 실시간)`;
+          document.getElementById("weatherRec").innerHTML = `${rec} (바람 ${wind}km/h · 실시간)`;
           renderTodayRecs();
 
           const days = data.daily;
           const labels = ["오늘", "내일", "모레", "글피"];
-          document.getElementById("weatherDays").innerHTML = days.time.map((_, i) => {
-            const [di] = wmoInfo(days.weather_code[i]);
-            return `<span class="wday">${labels[i] || ""} ${di} ${Math.round(days.temperature_2m_min[i])}~${Math.round(days.temperature_2m_max[i])}°</span>`;
-          }).join("");
+          if (days && Array.isArray(days.time)) {
+            document.getElementById("weatherDays").innerHTML = days.time.map((_, i) => {
+              const [di] = wmoInfo(days.weather_code?.[i] ?? 0);
+              return `<span class="wday">${labels[i] || ""} ${di} ${Math.round(days.temperature_2m_min?.[i] ?? 0)}~${Math.round(days.temperature_2m_max?.[i] ?? 0)}°</span>`;
+            }).join("");
+          }
         } catch {
           document.getElementById("weatherIco").textContent = "🌤️";
           document.getElementById("weatherTemp").textContent = "일원1동 날씨 (오프라인)";
@@ -1652,8 +1670,15 @@
         if (t.hasAttribute("data-tab")) {
           ui.tab = t.dataset.tab;
           ui.q = "";
+          ui.chip = "all";
+          ui.openToday = false;
+          ui.area = "all";
+          ui.region = "all";
+          ui.sregion = "all";
           document.getElementById("searchInput").value = "";
           document.getElementById("searchClear").hidden = true;
+          document.getElementById("areaFilter").value = "all";
+          renderChips();
           renderTabs();
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1703,6 +1728,12 @@
           ui.tab = item.kind === "place" ? item.cat : (item.kind === "run" ? "run" : item.kind === "spot" ? "spots" : "sketch");
           ui.chip = "all";
           ui.area = "all";
+          ui.openToday = false;
+          ui.region = "all";
+          ui.sregion = "all";
+          ui.q = "";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("searchClear").hidden = true;
           document.getElementById("areaFilter").value = "all";
           renderChips();
           renderTabs();

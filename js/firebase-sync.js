@@ -22,7 +22,7 @@ const OperationType = Object.freeze({
   WRITE: 'write',
 });
 
-const CATALOG_VERSION = 1;
+const CATALOG_VERSION = 2;
 const CATALOG_SECTIONS = ['meta', 'courses', 'places', 'running', 'sketch'];
 const unsubscribers = [];
 
@@ -130,7 +130,7 @@ function sanitizeTheme(theme) {
 }
 
 async function initFirebase() {
-  const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+  const res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`Failed to load firebase-applet-config.json (HTTP ${res.status})`);
   }
@@ -197,12 +197,17 @@ window.addEventListener('pagehide', cleanupListeners);
           return { data: fallbackData, source: 'fallback', seededCount: 0 };
         }
 
-        const missing = CATALOG_SECTIONS.filter((sec) => !sectionsMap[sec]);
-        if (missing.length > 0 && fallbackData && typeof fallbackData === 'object') {
+        const outdated = CATALOG_SECTIONS.filter((sec) => {
+          const docData = sectionsMap[sec];
+          if (!docData) return true;
+          const ver = Number(docData.version) || 0;
+          return ver < CATALOG_VERSION;
+        });
+        if (outdated.length > 0 && fallbackData && typeof fallbackData === 'object') {
           const payloads = buildSectionPayloads(fallbackData);
           try {
             const batch = writeBatch(db);
-            for (const sec of missing) {
+            for (const sec of outdated) {
               const docRef = doc(db, catalogPath, sec);
               batch.set(docRef, { ...payloads[sec], updatedAt: serverTimestamp() });
               sectionsMap[sec] = payloads[sec];
@@ -228,6 +233,7 @@ window.addEventListener('pagehide', cleanupListeners);
         const unsub = onSnapshot(
           ref,
           (snap) => {
+            if (snap.metadata && snap.metadata.hasPendingWrites) return;
             if (snap.exists()) {
               const data = snap.data() || {};
               if (typeof onRemote === 'function') {
