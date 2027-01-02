@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>M's Record — 동네 맛집·러닝·산책 코스</title>
-  <meta name="description" content="일원1동 기준 네이버 지도 기반 맛집·카페·산책·러닝 코스 가이드. 실시간 날씨 추천 및 코스 미니맵 지원." />
+  <meta name="description" content="일원1동 기준 네이버 지도 기반 맛집·카페·산책·러닝 코스 가이드. 현재 날씨 추천 및 코스 미니맵 지원." />
   <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#181411" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-title" content="CourseMaster" />
@@ -785,14 +785,14 @@
   <div class="desk-bg" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="top-bar" aria-label="상단 메뉴">
-      <a class="back-link" href="https://msrecord.netlify.app/">← M’s Room으로</a>
+      <a class="back-link" href="https://msrecord.vercel.app/">← M’s Room으로</a>
       <script>
-        /* M's Room 복귀 링크: 이 앱이 Vercel(*.vercel.app)에서 열렸으면 MsRecord의 Vercel 주소로 연결 */
+        /* M's Room 복귀 링크: 이 앱이 Netlify(*.netlify.app)에서 열렸으면 MsRecord의 Netlify 주소로 연결 */
         (function () {
           var host = (location.hostname || "").toLowerCase();
-          if (host === "vercel.app" || host.slice(-11) === ".vercel.app") {
+          if (host === "netlify.app" || host.slice(-12) === ".netlify.app") {
             var link = document.querySelector(".back-link");
-            if (link) link.href = "https://msrecord.vercel.app/";
+            if (link) link.href = "https://msrecord.netlify.app/";
           }
         })();
       </script>
@@ -808,7 +808,7 @@
         <span class="audit-tag" id="auditBadge">2026.12.29 네이버 지도 기준 점검</span>
       </div>
       <h1>동네 맛집·러닝·산책 코스</h1>
-      <p class="hero-sub">일원1동 출발, 서울·분당 맛집·카페·산책·러닝 코스를 <strong>네이버 지도</strong>와 실시간 날씨·미니맵으로 모아보는 가이드.</p>
+      <p class="hero-sub">일원1동 출발, 서울·분당 맛집·카페·산책·러닝 코스를 <strong>네이버 지도</strong>와 현재 날씨·미니맵으로 모아보는 가이드.</p>
 
       <div class="stats-row">
         <div class="stat"><div class="stat-label">코스</div><div class="stat-val" id="statCourses">0</div></div>
@@ -822,7 +822,7 @@
           <span class="weather-ico" id="weatherIco">🌤️</span>
           <div>
             <div class="weather-temp" id="weatherTemp">날씨 불러오는 중…</div>
-            <div class="weather-rec" id="weatherRec">일원1동 실시간 기온·강수 기준 추천 코스 계산 중</div>
+            <div class="weather-rec" id="weatherRec">일원1동 현재 기온·강수 기준 추천 코스 계산 중</div>
           </div>
         </div>
         <div class="weather-days" id="weatherDays"></div>
@@ -913,6 +913,14 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+      function iga(word) {
+        const s = String(word ?? "");
+        const last = s.charCodeAt(s.length - 1);
+        if (last >= 0xAC00 && last <= 0xD7A3) {
+          return (last - 0xAC00) % 28 > 0 ? "이" : "가";
+        }
+        return "가";
       }
       function safeUrl(u) {
         return typeof u === "string" && /^https?:\/\//i.test(u) ? u : "";
@@ -1554,7 +1562,7 @@
 
         if (ui.tab === "run") {
           const list = sortList(RUN_ROUTES.filter(matchesCommon));
-          view.innerHTML = `<div class="list-head"><div><h2>러닝+카페 루트</h2><p class="list-sub">일원1동 출발 → 러닝 → 카페 스톱 → 복귀 (자택 정확 주소 제거됨)</p></div><span class="count-badge">${list.length}개</span></div>` +
+          view.innerHTML = `<div class="list-head"><div><h2>러닝+카페 루트</h2><p class="list-sub">일원1동 출발 → 러닝 → 카페 스톱 → 복귀</p></div><span class="count-badge">${list.length}개</span></div>` +
             (list.length ? `<div class="cards-grid">${list.map(renderRunCard).join("")}</div>` : `<div class="empty"><h3>조건에 맞는 루트가 없어요</h3></div>`);
           return;
         }
@@ -1593,7 +1601,7 @@
         const list = sortList(PLACES.filter((p) => p.cat === ui.tab).filter(matchesCommon));
         const meta = CAT_META[ui.tab] || { label: ui.tab, icon: "📍" };
         view.innerHTML = `<div class="list-head"><div><h2>${meta.icon} ${esc(meta.label)}</h2><p class="list-sub">네이버 지도 버튼으로 최신 영업시간·리뷰를 바로 확인하세요.</p></div><span class="count-badge">${list.length}곳</span></div>` +
-          (list.length ? `<div class="cards-grid">${list.map(renderPlaceCard).join("")}</div>` : `<div class="empty"><h3>조건에 맞는 ${esc(meta.label)}이 없어요</h3><p>필터나 지역 조건을 풀어 보세요.</p></div>`);
+          (list.length ? `<div class="cards-grid">${list.map(renderPlaceCard).join("")}</div>` : `<div class="empty"><h3>조건에 맞는 ${esc(meta.label)}${iga(meta.label)} 없어요</h3><p>필터나 지역 조건을 풀어 보세요.</p></div>`);
       }
 
       // Real-time Weather via Open-Meteo (free, no API key!)
@@ -1635,7 +1643,7 @@
             rec = "더운 날씨 → 그늘 좋은 <b>대모산 자락길</b> 또는 실내 카페 위주";
             weatherMode = { kind: "hot", reason: "더위 · 그늘·실내 우선", badge: "🌤" };
           }
-          document.getElementById("weatherRec").innerHTML = `${rec} (바람 ${wind}km/h · 실시간)`;
+          document.getElementById("weatherRec").innerHTML = `${rec} (바람 ${wind}km/h · 현재 날씨)`;
           renderTodayRecs();
 
           const days = data.daily;
@@ -1649,7 +1657,7 @@
         } catch {
           document.getElementById("weatherIco").textContent = "🌤️";
           document.getElementById("weatherTemp").textContent = "일원1동 날씨 (오프라인)";
-          document.getElementById("weatherRec").textContent = "네트워크 연결 시 Open-Meteo 실시간 날씨와 추천 코스를 자동 표시합니다.";
+          document.getElementById("weatherRec").textContent = "네트워크 연결 시 Open-Meteo 현재 날씨와 추천 코스를 자동 표시합니다.";
         }
       }
 
